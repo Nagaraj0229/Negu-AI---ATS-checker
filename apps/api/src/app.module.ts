@@ -1,3 +1,4 @@
+import { CandidateModule } from "./candidate/candidate.module.js";
 import { ResumesModule } from "./resumes/resumes.module.js";
 import { Module } from "@nestjs/common";
 import { APP_GUARD } from "@nestjs/core";
@@ -12,6 +13,7 @@ import { PrismaModule } from "./prisma/prisma.module.js";
     HealthModule,
     AuthModule,
     ResumesModule,
+    CandidateModule,
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }]),
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
