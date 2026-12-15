@@ -117,8 +117,16 @@ export class ResumesService {
     return this.detail(userId, id);
   }
   async delete(userId: string, id: string) {
-    const r = await this.owned(userId, id);
-    await this.db.resume.deleteMany({ where: { id, userId } });
+    const r = await this.db.$transaction(async tx => {
+      await tx.$queryRaw`SELECT 1 AS locked FROM pg_advisory_xact_lock(hashtext(${"profile:" + userId}))`;
+      await tx.$queryRaw`SELECT 1 AS locked FROM pg_advisory_xact_lock(hashtext(${"versions:" + id}))`;
+      const owned = await tx.resume.findFirst({ where: { id, userId }, include });
+      if (!owned?.file) throw new NotFoundException("Resume not found.");
+      await tx.candidateFact.deleteMany({ where: { profile: { userId },
+        sources: { some: { resumeId: id }, every: { resumeId: id } } } });
+      await tx.resume.delete({ where: { id } });
+      return owned;
+    });
     // Failed filesystem removal is recovered by the orphan sweep.
     await this.storage.remove(r.file!.storageKey).catch(() => {});
   }

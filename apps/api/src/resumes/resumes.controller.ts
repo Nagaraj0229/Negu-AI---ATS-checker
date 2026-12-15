@@ -16,7 +16,7 @@ class RenameDto {
 }
 
 @Injectable()
-class PrivateResumeResponse implements NestInterceptor {
+export class PrivateResumeResponse implements NestInterceptor {
   intercept(context: ExecutionContext, next: CallHandler) {
     context.switchToHttp().getResponse<{ setHeader(name: string, value: string): void }>()
       .setHeader("Cache-Control", "private, no-store");
@@ -25,7 +25,7 @@ class PrivateResumeResponse implements NestInterceptor {
 }
 
 @Catch()
-class SafeResumeErrors implements ExceptionFilter {
+export class SafeResumeErrors implements ExceptionFilter {
   catch(error: unknown, host: ArgumentsHost) {
     const response = host.switchToHttp().getResponse<{ status(code: number): { json(body: unknown): void } }>();
     if (error instanceof HttpException) {

@@ -78,9 +78,16 @@ export class ProcessingService implements OnModuleInit, OnModuleDestroy {
       const owned = await tx.processingJob.deleteMany({ where: { id: jobId, leaseToken: token } });
       if (!owned.count) return;
       if (result) {
-        await tx.resumeExtraction.upsert({ where: { resumeId }, create: { resumeId, text: result.text,
+        const extraction = await tx.resumeExtraction.upsert({ where: { resumeId }, create: { resumeId, text: result.text,
           method: result.method, pages: result.pages, warnings: result.warnings },
           update: { text: result.text, method: result.method, pages: result.pages, warnings: result.warnings } });
+        const original = await tx.resumeVersion.findUnique({ where: { resumeId_number: { resumeId, number: 1 } } });
+        if (!original) {
+          const version = await tx.resumeVersion.create({ data: { resumeId, number: 1, title: "Original",
+            description: "Original extracted content", kind: "ORIGINAL",
+            content: { text: result.text, facts: [], extractionId: extraction.id } } });
+          await tx.resume.update({ where: { id: resumeId }, data: { activeVersionId: version.id } });
+        }
         await tx.resumeFile.update({ where: { resumeId }, data: { pageCount: result.pageCount } });
         await tx.resume.update({ where: { id: resumeId }, data: { status: "COMPLETED", errorCode: null } });
       } else {

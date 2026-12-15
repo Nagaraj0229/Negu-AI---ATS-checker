@@ -23,6 +23,7 @@ model User {
   updatedAt    DateTime  @updatedAt
   sessions     Session[]
   resumes      Resume[]
+  candidateProfile CandidateProfile?
 
   @@index([createdAt])
 }
@@ -65,6 +66,10 @@ model Resume {
   file ResumeFile?
   extraction ResumeExtraction?
   job ProcessingJob?
+  sources FactSource[]
+  versions ResumeVersion[] @relation("ResumeVersions")
+  activeVersionId String? @unique
+  activeVersion ResumeVersion? @relation("ActiveResumeVersion", fields: [activeVersionId], references: [id], onDelete: SetNull)
   @@unique([userId, checksum])
   @@index([userId, createdAt])
 }
@@ -89,6 +94,7 @@ model ResumeExtraction {
   warnings Json
   createdAt DateTime @default(now())
   resume Resume @relation(fields: [resumeId], references: [id], onDelete: Cascade)
+  sources FactSource[]
 }
 
 model ProcessingJob {
@@ -100,4 +106,96 @@ model ProcessingJob {
   attempts Int @default(0)
   resume Resume @relation(fields: [resumeId], references: [id], onDelete: Cascade)
   @@index([availableAt, leaseUntil])
+}
+
+enum FactCategory {
+  PERSONAL
+  CONTACT
+  SUMMARY
+  EXPERIENCE
+  SKILL
+  EDUCATION
+  PROJECT
+  CERTIFICATION
+  ACHIEVEMENT
+  LANGUAGE
+  LINK
+  SECTION
+}
+enum FactStatus {
+  UNVERIFIED
+  USER_CONFIRMED
+  USER_CORRECTED
+  REJECTED
+}
+enum FactSourceType {
+  ORIGINAL_RESUME
+  PDF_TEXT
+  DOCX_TEXT
+  OCR
+  USER_PROVIDED
+  USER_CORRECTION
+  USER_CONFIRMATION
+}
+enum VersionKind {
+  ORIGINAL
+  USER_EDIT
+  RESTORE
+}
+model CandidateProfile {
+  id String @id @default(cuid())
+  userId String @unique
+  displayName String? @db.VarChar(160)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  facts CandidateFact[]
+}
+model CandidateFact {
+  id String @id @default(cuid())
+  profileId String
+  category FactCategory
+  value String @db.Text
+  details Json
+  status FactStatus @default(UNVERIFIED)
+  importKey String? @unique @db.Char(64)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  profile CandidateProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  sources FactSource[]
+  @@index([profileId, category, status])
+}
+model FactSource {
+  id String @id @default(cuid())
+  factId String
+  type FactSourceType
+  resumeId String?
+  extractionId String?
+  page Int?
+  startOffset Int?
+  endOffset Int?
+  quote String? @db.Text
+  ocrPageConfidence Float?
+  createdAt DateTime @default(now())
+  fact CandidateFact @relation(fields: [factId], references: [id], onDelete: Cascade)
+  resume Resume? @relation(fields: [resumeId], references: [id], onDelete: Cascade)
+  extraction ResumeExtraction? @relation(fields: [extractionId], references: [id], onDelete: Cascade)
+  @@index([factId])
+  @@index([resumeId])
+  @@index([extractionId])
+}
+model ResumeVersion {
+  id String @id @default(cuid())
+  resumeId String
+  number Int
+  title String @db.VarChar(160)
+  description String @db.VarChar(1000)
+  kind VersionKind
+  content Json
+  restoredFromId String?
+  createdAt DateTime @default(now())
+  resume Resume @relation("ResumeVersions", fields: [resumeId], references: [id], onDelete: Cascade)
+  activeFor Resume? @relation("ActiveResumeVersion")
+  @@unique([resumeId, number])
+  @@index([resumeId, createdAt])
 }
