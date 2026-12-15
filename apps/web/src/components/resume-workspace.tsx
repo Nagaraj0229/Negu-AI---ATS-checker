@@ -133,6 +133,7 @@ export function ResumeDetail({ id }: { id: string }) {
       <div className="resume-tile"><p role="status">{label(resume.status)} {pending(resume) && "· Processing locally…"}</p>
         {resume.status === "FAILED" && <p>Processing failed ({resume.errorCode || "PROCESSING_FAILED"}).</p>}
         <div className="resume-actions">
+          {resume.status === "COMPLETED" && <Link href={"/resumes/" + id + "/versions"}>Version history →</Link>}
           <button disabled={busy} onClick={() => void action(() => download(false))}>Download original</button>
           {resume.file.type === "PDF" && <button disabled={busy} onClick={() => void action(() => download(true))}>Preview PDF</button>}
           {resume.status === "FAILED" && <button disabled={busy} onClick={() => void action(async () => refresh(await resumeRequest<Resume>(base + "/retry", "POST")))}>Retry</button>}

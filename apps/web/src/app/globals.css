@@ -605,3 +605,23 @@ a { text-decoration: none; }
   .resume-drop.dragging .resume-paper { transform: none; }
   .resume-drop.scanning .resume-paper i { animation: none; }
 }
+
+.candidate-form { display: grid; gap: 12px; margin-top: 12px; max-width: 720px; }
+.candidate-form label { display: grid; gap: 5px; font-size: var(--type-small); }
+.candidate-form input:not([type=checkbox]), .candidate-form textarea, .candidate-form select {
+  width: 100%; min-width: 0; min-height: 40px; padding: 8px 10px; border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control); background: var(--background); color: var(--foreground); font: inherit;
+}
+.candidate-form textarea { resize: vertical; }
+.candidate-form button { justify-self: start; }
+.candidate-form fieldset { border: 1px solid var(--border); padding: 10px; min-width: 0; }
+.candidate-form .fact-check { display: flex; align-items: center; gap: 8px; overflow-wrap: anywhere; }
+.fact-row { border-top: 1px solid var(--border); padding: 12px 0; overflow-wrap: anywhere; }
+.fact-group { margin-top: 16px; }
+.fact-group h3 { font-size: var(--type-card); }
+.fact-row blockquote { border-left: 2px solid var(--link-accent); padding-left: 10px; margin: 8px 0; white-space: pre-wrap; }
+.diff-lines { white-space: pre-wrap; overflow-wrap: anywhere; margin: 12px 0; }
+.diff-added { background: rgba(42,160,95,.15); }
+.diff-removed { background: rgba(220,65,65,.15); }
+.diff-columns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+@media (max-width: 600px) { .diff-columns { grid-template-columns: 1fr; } }

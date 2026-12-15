@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BarChart3, FileText, LayoutDashboard, LogOut, Menu, Settings, Sparkles, Target, X } from "lucide-react";
+import { BarChart3, FileText, LayoutDashboard, LogOut, Menu, Settings, Sparkles, Target, UserRound, X } from "lucide-react";
 import { useAuth } from "../lib/auth";
 
 const navigation = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard, coming: false },
+  { href: "/candidate-profile", label: "Candidate profile", icon: UserRound, coming: false },
   { href: "/resumes", label: "My Resumes", icon: FileText, coming: false },
   { href: "/dashboard#builder", label: "Resume Builder", icon: Sparkles, coming: true },
   { href: "/dashboard#ats", label: "ATS Checker", icon: BarChart3, coming: true },
@@ -42,7 +43,7 @@ export function AppSidebar() {
       <p className="side-label">WORKSPACE</p>
       <nav className="side-nav">
         {navigation.map(({ href, label, icon: Icon, coming }) => {
-          const active = (label === "Overview" && pathname === "/dashboard") || (label === "My Resumes" && pathname.startsWith("/resumes"));
+          const active = (label === "Candidate profile" && pathname === "/candidate-profile") || (label === "Overview" && pathname === "/dashboard") || (label === "My Resumes" && pathname.startsWith("/resumes"));
           return <Link aria-current={active ? "page" : undefined} className={`side-link ${active ? "active" : ""}`} href={href} key={label} onClick={() => setOpen(false)}>
             <Icon aria-hidden="true" size={17} strokeWidth={1.8} /><span>{label}</span>{coming && <small>SOON</small>}
           </Link>;
