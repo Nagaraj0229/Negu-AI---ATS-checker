@@ -1,0 +1,28 @@
+{
+  "name": "negu-ai",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @negu/contracts build && pnpm --parallel --filter @negu/web --filter @negu/api dev",
+    "dev:web": "pnpm --filter @negu/contracts build && pnpm --filter @negu/web dev",
+    "dev:api": "pnpm --filter @negu/contracts build && pnpm --filter @negu/api dev",
+    "build": "pnpm --filter @negu/contracts build && pnpm --filter @negu/api db:generate && pnpm -r build",
+    "typecheck": "pnpm --filter @negu/contracts build && pnpm --filter @negu/api db:generate && pnpm -r typecheck",
+    "test": "pnpm --filter @negu/contracts build && pnpm -r test",
+    "db:generate": "pnpm --filter @negu/api db:generate",
+    "db:validate": "pnpm --filter @negu/api db:validate",
+    "db:push": "pnpm --filter @negu/api db:push",
+    "licenses": "pnpm licenses list --long",
+    "licenses:json": "pnpm licenses list --long --json",
+    "licenses:report": "node scripts/create-license-report.mjs",
+    "db:migrate": "pnpm --filter @negu/api db:migrate"
+  },
+  "devDependencies": {
+    "tsx": "4.20.5",
+    "typescript": "5.9.3"
+  }
+}
