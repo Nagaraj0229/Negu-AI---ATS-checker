@@ -10,12 +10,23 @@ Negu AI prioritizes free and open-source software. Direct dependency licenses ar
 | React / React DOM | UI runtime | MIT |
 | TypeScript | Language tooling | Apache-2.0 |
 | Tailwind CSS | Styling | MIT |
+| `@fontsource-variable/inter` 5.3.2 | Locally bundled Inter font | OFL-1.1 |
 | Radix UI Slot | Accessible component primitive | MIT |
 | class-variance-authority | Component variants | Apache-2.0 |
 | clsx | Class name utility | MIT |
 | lucide-react | Icons | ISC |
 | tailwind-merge | Tailwind class utility | MIT |
+| Three.js (`three`) | Procedural decorative 3D scenes | MIT |
+| `@react-three/fiber` | React renderer for Three.js | MIT |
+| `@react-three/drei` | Reusable Three.js helpers | MIT |
+| Motion (`motion`) | Accessible UI transitions | MIT |
+| `@types/three` | Three.js TypeScript declarations (development only) | MIT |
 | NestJS packages | API framework and test utilities | MIT |
+| `@node-rs/argon2` | Argon2id password hashing | MIT |
+| `@nestjs/jwt`, `@nestjs/swagger`, `@nestjs/throttler` | Signed access tokens, API docs, request throttling | MIT |
+| `cookie-parser` | Parse HTTP cookies | MIT |
+| Helmet | HTTP security headers | MIT |
+| `swagger-ui-express` | Serve local Swagger UI | MIT |
 | shadcn/ui component source | UI component conventions; copied into this repo when used | MIT |
 | Prisma ORM and Prisma Client | ORM and generated client | Apache-2.0 |
 | `@prisma/adapter-pg` | Prisma PostgreSQL adapter | Apache-2.0 |
@@ -31,7 +42,7 @@ Negu AI prioritizes free and open-source software. Direct dependency licenses ar
 
 ## Transitive dependency verification
 
-The exact package graph is version- and platform-dependent. Regenerate or inspect it with:
+The exact package graph is version- and platform-dependent. The current lockfile inventory covers root and workspace packages; regenerate or inspect it with:
 
 ```bash
 pnpm licenses list --long
@@ -39,7 +50,7 @@ pnpm licenses list --long --json
 pnpm licenses:report
 ```
 
-The checked-in lockfile pins resolved package versions and integrity hashes. The current pnpm inventory contains only declared permissive/open licenses; it reports no `UNLICENSED`, unknown, proprietary, or commercial license group. Before adding or upgrading a dependency, inspect its declared license and the resulting transitive inventory. Do not approve unknown, non-free, or paid-license dependencies without explicit project approval.
+The checked-in lockfile pins resolved package versions and integrity hashes. `@scarf/scarf` install analytics are disabled in the root package configuration and build policy. The report includes an optional Sharp Windows binary package that declares both Apache-2.0 and LGPL-3.0-or-later, a CC-BY-4.0 browser-compatibility dataset, and an EPL-2.0 optional layout dependency. These are free/open licenses but retain their respective attribution and redistribution terms. Before adding or upgrading a dependency, inspect its declared license and the resulting transitive inventory. Do not approve unknown, non-free, or paid-license dependencies without explicit project approval.
 
 ## Later-phase tools (not installed in Phase 1)
 

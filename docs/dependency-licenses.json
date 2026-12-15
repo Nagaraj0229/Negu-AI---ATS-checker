@@ -1,19 +1,27 @@
 {
-  "generatedBy": "pnpm licenses list --long --json",
-  "packageEntryCount": 480,
+  "generatedBy": "pnpm --filter <workspace> licenses list --long --json",
+  "scopes": [
+    "negu-ai",
+    "@negu/api",
+    "@negu/web",
+    "@negu/contracts"
+  ],
+  "packageEntryCount": 578,
   "licenseCounts": {
     "0BSD": 1,
-    "Apache-2.0": 28,
+    "Apache-2.0": 37,
     "Apache-2.0 AND LGPL-3.0-or-later": 1,
     "BlueOak-1.0.0": 8,
     "BSD-2-Clause": 8,
-    "BSD-3-Clause": 7,
+    "BSD-3-Clause": 8,
     "CC-BY-4.0": 1,
     "EPL-2.0": 1,
-    "ISC": 37,
-    "MIT": 380,
+    "ISC": 39,
+    "MIT": 464,
     "MIT and ISC": 1,
     "MPL-2.0": 2,
+    "OFL-1.1": 1,
+    "PSF-2.0": 1,
     "Python-2.0": 1,
     "Unlicense": 4
   },
@@ -172,6 +180,15 @@
       "description": "A JavaScript parser"
     },
     {
+      "name": "@babel/runtime",
+      "versions": [
+        "7.29.19"
+      ],
+      "license": "MIT",
+      "homepage": "https://babel.dev/docs/en/next/babel-runtime",
+      "description": "babel's modular runtime helpers"
+    },
+    {
       "name": "@babel/template",
       "versions": [
         "7.29.17"
@@ -217,6 +234,15 @@
       "description": "get colors in your node.js console"
     },
     {
+      "name": "@dimforge/rapier3d-compat",
+      "versions": [
+        "0.12.0"
+      ],
+      "license": "Apache-2.0",
+      "homepage": "https://rapier.rs",
+      "description": "3-dimensional physics engine in Rust - official JS bindings. Compatibility package with inlined webassembly as base64."
+    },
+    {
       "name": "@electric-sql/pglite",
       "versions": [
         "0.4.3"
@@ -251,6 +277,15 @@
       "license": "MIT",
       "homepage": "https://github.com/evanw/esbuild#readme",
       "description": "The Windows 64-bit binary for esbuild, a JavaScript bundler."
+    },
+    {
+      "name": "@fontsource-variable/inter",
+      "versions": [
+        "5.3.2"
+      ],
+      "license": "OFL-1.1",
+      "homepage": "https://fontsource.org/fonts/inter",
+      "description": "Self-host the Inter font in a neatly bundled NPM package."
     },
     {
       "name": "@img/colour",
@@ -488,6 +523,33 @@
       "description": "An alias package for `crypto.randomBytes` in Node.js and/or browsers"
     },
     {
+      "name": "@mediapipe/tasks-vision",
+      "versions": [
+        "0.10.17"
+      ],
+      "license": "Apache-2.0",
+      "homepage": "http://mediapipe.dev",
+      "description": "MediaPipe Vision Tasks"
+    },
+    {
+      "name": "@microsoft/tsdoc",
+      "versions": [
+        "0.17.1"
+      ],
+      "license": "MIT",
+      "homepage": "https://tsdoc.org/",
+      "description": "A parser for the TypeScript doc comment syntax"
+    },
+    {
+      "name": "@monogrid/gainmap-js",
+      "versions": [
+        "3.7.5"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/MONOGRID/gainmap-js#readme",
+      "description": "A Javascript (TypeScript) Port of Adobe Gainmap Technology for storing HDR Images using an SDR Image + a gain map"
+    },
+    {
       "name": "@nestjs/cli",
       "versions": [
         "11.0.10"
@@ -515,6 +577,24 @@
       "description": "Nest - modern, fast, powerful node.js web framework (@core)"
     },
     {
+      "name": "@nestjs/jwt",
+      "versions": [
+        "11.0.1"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/nestjs/jwt#readme",
+      "description": "Nest - modern, fast, powerful node.js web framework (@jwt)"
+    },
+    {
+      "name": "@nestjs/mapped-types",
+      "versions": [
+        "2.1.1"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/nestjs/mapped-types#readme",
+      "description": "Nest - modern, fast, powerful node.js web framework (@mapped-types)"
+    },
+    {
       "name": "@nestjs/platform-express",
       "versions": [
         "11.2.12"
@@ -533,6 +613,15 @@
       "description": "Nest - modern, fast, powerful node.js web framework (@schematics)"
     },
     {
+      "name": "@nestjs/swagger",
+      "versions": [
+        "11.4.8"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/nestjs/swagger#readme",
+      "description": "Nest - modern, fast, powerful node.js web framework (@swagger)"
+    },
+    {
       "name": "@nestjs/testing",
       "versions": [
         "11.2.12"
@@ -540,6 +629,15 @@
       "license": "MIT",
       "homepage": "https://nestjs.com",
       "description": "Nest - modern, fast, powerful node.js web framework (@testing)"
+    },
+    {
+      "name": "@nestjs/throttler",
+      "versions": [
+        "6.8.0"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/nestjs/throttler#readme",
+      "description": "A Rate-Limiting module for NestJS to work on Express, Fastify, Websockets, Socket.IO, and GraphQL, all rolled up into a simple package."
     },
     {
       "name": "@next/env",
@@ -576,6 +674,24 @@
       "license": "MIT",
       "homepage": "https://github.com/vercel/next.js#readme",
       "description": null
+    },
+    {
+      "name": "@node-rs/argon2",
+      "versions": [
+        "2.2.2"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/napi-rs/node-rs",
+      "description": "argon2-rust binding for Node.js"
+    },
+    {
+      "name": "@node-rs/argon2-win32-x64-msvc",
+      "versions": [
+        "2.2.2"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/napi-rs/node-rs",
+      "description": "argon2-rust binding for Node.js"
     },
     {
       "name": "@prisma/adapter-pg",
@@ -778,6 +894,33 @@
       "description": null
     },
     {
+      "name": "@react-three/drei",
+      "versions": [
+        "10.7.9"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/pmndrs/drei",
+      "description": "useful add-ons for react-three-fiber"
+    },
+    {
+      "name": "@react-three/fiber",
+      "versions": [
+        "9.8.2"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/pmndrs/react-three-fiber#readme",
+      "description": "A React renderer for Threejs"
+    },
+    {
+      "name": "@scarf/scarf",
+      "versions": [
+        "1.4.0"
+      ],
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/scarf-sh/scarf-js",
+      "description": "Scarf is like Google Analytics for your npm packages. Gain insights into how your packages are installed and used, and by which companies."
+    },
+    {
       "name": "@standard-schema/spec",
       "versions": [
         "1.1.0"
@@ -857,6 +1000,42 @@
       "license": "MIT",
       "homepage": "https://github.com/Borewit/tokenizer-token#readme",
       "description": "TypeScript definition for strtok3 token"
+    },
+    {
+      "name": "@tweenjs/tween.js",
+      "versions": [
+        "23.1.3"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/tweenjs/tween.js",
+      "description": "Simple and fast tweening engine with optimised Robert Penner's equations."
+    },
+    {
+      "name": "@types/body-parser",
+      "versions": [
+        "2.2.0"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/body-parser",
+      "description": "TypeScript definitions for body-parser"
+    },
+    {
+      "name": "@types/connect",
+      "versions": [
+        "3.4.38"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/connect",
+      "description": "TypeScript definitions for connect"
+    },
+    {
+      "name": "@types/cookie-parser",
+      "versions": [
+        "1.4.10"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/cookie-parser",
+      "description": "TypeScript definitions for cookie-parser"
     },
     {
       "name": "@types/d3-array",
@@ -958,6 +1137,15 @@
       "description": "TypeScript definitions for d3JS d3-time-format module"
     },
     {
+      "name": "@types/draco3d",
+      "versions": [
+        "1.4.10"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/draco3d",
+      "description": "TypeScript definitions for draco3d"
+    },
+    {
       "name": "@types/eslint",
       "versions": [
         "9.6.1"
@@ -985,6 +1173,24 @@
       "description": "TypeScript definitions for estree"
     },
     {
+      "name": "@types/express",
+      "versions": [
+        "5.0.6"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/express",
+      "description": "TypeScript definitions for express"
+    },
+    {
+      "name": "@types/express-serve-static-core",
+      "versions": [
+        "5.1.4"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/express-serve-static-core",
+      "description": "TypeScript definitions for express-serve-static-core"
+    },
+    {
       "name": "@types/geojson",
       "versions": [
         "7946.0.16"
@@ -992,6 +1198,15 @@
       "license": "MIT",
       "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/geojson",
       "description": "TypeScript definitions for geojson"
+    },
+    {
+      "name": "@types/http-errors",
+      "versions": [
+        "2.0.5"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/http-errors",
+      "description": "TypeScript definitions for http-errors"
     },
     {
       "name": "@types/json-schema",
@@ -1003,6 +1218,15 @@
       "description": "TypeScript definitions for json-schema"
     },
     {
+      "name": "@types/jsonwebtoken",
+      "versions": [
+        "9.0.10"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/jsonwebtoken",
+      "description": "TypeScript definitions for jsonwebtoken"
+    },
+    {
       "name": "@types/lodash",
       "versions": [
         "4.17.28"
@@ -1010,6 +1234,15 @@
       "license": "MIT",
       "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/lodash",
       "description": "TypeScript definitions for lodash"
+    },
+    {
+      "name": "@types/ms",
+      "versions": [
+        "2.1.0"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/ms",
+      "description": "TypeScript definitions for ms"
     },
     {
       "name": "@types/node",
@@ -1021,6 +1254,15 @@
       "description": "TypeScript definitions for node"
     },
     {
+      "name": "@types/offscreencanvas",
+      "versions": [
+        "2019.7.3"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/offscreencanvas",
+      "description": "TypeScript definitions for offscreencanvas"
+    },
+    {
       "name": "@types/pg",
       "versions": [
         "8.15.5",
@@ -1029,6 +1271,24 @@
       "license": "MIT",
       "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/pg",
       "description": "TypeScript definitions for pg"
+    },
+    {
+      "name": "@types/qs",
+      "versions": [
+        "6.15.1"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/qs",
+      "description": "TypeScript definitions for qs"
+    },
+    {
+      "name": "@types/range-parser",
+      "versions": [
+        "1.2.7"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/range-parser",
+      "description": "TypeScript definitions for range-parser"
     },
     {
       "name": "@types/react",
@@ -1049,6 +1309,60 @@
       "description": "TypeScript definitions for react-dom"
     },
     {
+      "name": "@types/react-reconciler",
+      "versions": [
+        "0.28.9"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react-reconciler",
+      "description": "TypeScript definitions for react-reconciler"
+    },
+    {
+      "name": "@types/send",
+      "versions": [
+        "1.2.1"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/send",
+      "description": "TypeScript definitions for send"
+    },
+    {
+      "name": "@types/serve-static",
+      "versions": [
+        "2.2.0"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/serve-static",
+      "description": "TypeScript definitions for serve-static"
+    },
+    {
+      "name": "@types/stats.js",
+      "versions": [
+        "0.17.4"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/stats.js",
+      "description": "TypeScript definitions for stats.js"
+    },
+    {
+      "name": "@types/swagger-ui-express",
+      "versions": [
+        "4.1.8"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/swagger-ui-express",
+      "description": "TypeScript definitions for swagger-ui-express"
+    },
+    {
+      "name": "@types/three",
+      "versions": [
+        "0.187.0"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/three",
+      "description": "TypeScript definitions for three"
+    },
+    {
       "name": "@types/validator",
       "versions": [
         "13.15.11"
@@ -1056,6 +1370,33 @@
       "license": "MIT",
       "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/validator",
       "description": "TypeScript definitions for validator"
+    },
+    {
+      "name": "@types/webxr",
+      "versions": [
+        "0.5.24"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/webxr",
+      "description": "TypeScript definitions for webxr"
+    },
+    {
+      "name": "@use-gesture/core",
+      "versions": [
+        "10.3.1"
+      ],
+      "license": "MIT",
+      "homepage": "https://use-gesture.netlify.app",
+      "description": "Core engine for receiving gestures"
+    },
+    {
+      "name": "@use-gesture/react",
+      "versions": [
+        "10.3.1"
+      ],
+      "license": "MIT",
+      "homepage": "https://use-gesture.netlify.app",
+      "description": "React target for @use-gesture"
     },
     {
       "name": "@visx/curve",
@@ -1403,6 +1744,15 @@
       "description": "CLI arguments parser. Native port of python's argparse."
     },
     {
+      "name": "argparse",
+      "versions": [
+        "3.0.4"
+      ],
+      "license": "PSF-2.0",
+      "homepage": "https://github.com/nodeca/argparse#readme",
+      "description": "CLI arguments parser. Native port of python's argparse."
+    },
+    {
       "name": "array-timsort",
       "versions": [
         "1.0.3"
@@ -1458,6 +1808,15 @@
       "description": "Lightweight Result type with generator-based composition"
     },
     {
+      "name": "bidi-js",
+      "versions": [
+        "1.1.0"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/lojjic/bidi-js#readme",
+      "description": "A JavaScript implementation of the Unicode Bidirectional Algorithm"
+    },
+    {
       "name": "bl",
       "versions": [
         "4.1.0"
@@ -1502,6 +1861,24 @@
       "license": "MIT",
       "homepage": "https://github.com/feross/buffer",
       "description": "Node.js Buffer API, for the browser"
+    },
+    {
+      "name": "buffer",
+      "versions": [
+        "6.0.3"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/feross/buffer",
+      "description": "Node.js Buffer API, for the browser"
+    },
+    {
+      "name": "buffer-equal-constant-time",
+      "versions": [
+        "1.0.1"
+      ],
+      "license": "BSD-3-Clause",
+      "homepage": "https://github.com/goinstant/buffer-equal-constant-time#readme",
+      "description": "Constant-time comparison of Buffers"
     },
     {
       "name": "buffer-from",
@@ -1565,6 +1942,15 @@
       "license": "MIT",
       "homepage": "https://github.com/sindresorhus/callsites#readme",
       "description": "Get callsites from the V8 stack trace API"
+    },
+    {
+      "name": "camera-controls",
+      "versions": [
+        "3.1.2"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/yomotsu/camera-controls#readme",
+      "description": null
     },
     {
       "name": "caniuse-lite",
@@ -1805,8 +2191,18 @@
       "description": "HTTP server cookie parsing and serialization"
     },
     {
+      "name": "cookie-parser",
+      "versions": [
+        "1.4.7"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/expressjs/cookie-parser#readme",
+      "description": "Parse HTTP request cookies"
+    },
+    {
       "name": "cookie-signature",
       "versions": [
+        "1.0.6",
         "1.2.2"
       ],
       "license": "MIT",
@@ -1839,6 +2235,15 @@
       "license": "MIT",
       "homepage": "https://github.com/cosmiconfig/cosmiconfig#readme",
       "description": "Find and load configuration from a package.json property, rc file, TypeScript module, and more!"
+    },
+    {
+      "name": "cross-env",
+      "versions": [
+        "7.0.3"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/kentcdodds/cross-env#readme",
+      "description": "Run scripts that set and use environment variables across platforms"
     },
     {
       "name": "cross-spawn",
@@ -2032,6 +2437,15 @@
       "description": "A faster, secure and convenient alternative for JSON.parse"
     },
     {
+      "name": "detect-gpu",
+      "versions": [
+        "5.0.70"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/pmndrs/detect-gpu#readme",
+      "description": "Classify GPU's based on their benchmark score in order to provide an adaptive experience."
+    },
+    {
       "name": "detect-libc",
       "versions": [
         "2.1.2"
@@ -2051,6 +2465,15 @@
       "description": "Loads environment variables from .env file"
     },
     {
+      "name": "draco3d",
+      "versions": [
+        "1.5.9"
+      ],
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/google/draco#readme",
+      "description": "Draco is a library for compressing and decompressing 3D geometric meshes and point clouds. It is intended to improve the storage and transmission of 3D graphics."
+    },
+    {
       "name": "dunder-proto",
       "versions": [
         "1.0.1"
@@ -2058,6 +2481,15 @@
       "license": "MIT",
       "homepage": "https://github.com/es-shims/dunder-proto#readme",
       "description": "If available, the `Object.prototype.__proto__` accessor and mutator, call-bound"
+    },
+    {
+      "name": "ecdsa-sig-formatter",
+      "versions": [
+        "1.0.11"
+      ],
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/Brightspace/node-ecdsa-sig-formatter#readme",
+      "description": "Translate ECDSA signatures between ASN.1/DER and JOSE-style concatenation"
     },
     {
       "name": "ee-first",
@@ -2349,6 +2781,16 @@
       "description": "Dependency-free RFC 3986 URI toolbox"
     },
     {
+      "name": "fflate",
+      "versions": [
+        "0.6.11",
+        "0.8.4"
+      ],
+      "license": "MIT",
+      "homepage": "https://101arrowz.github.io/fflate",
+      "description": "High performance (de)compression in an 8kB package"
+    },
+    {
       "name": "file-type",
       "versions": [
         "21.3.4"
@@ -2401,6 +2843,15 @@
       "license": "MIT",
       "homepage": "https://github.com/jshttp/forwarded#readme",
       "description": "Parse HTTP X-Forwarded-For header"
+    },
+    {
+      "name": "framer-motion",
+      "versions": [
+        "15.0.2"
+      ],
+      "license": "MIT",
+      "homepage": null,
+      "description": "A simple and powerful JavaScript animation library"
     },
     {
       "name": "fresh",
@@ -2520,6 +2971,15 @@
       "description": "Convert globs to regular expressions"
     },
     {
+      "name": "glsl-noise",
+      "versions": [
+        "0.0.0"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/hughsk/glsl-noise#readme",
+      "description": "webgl-noise shaders ported to work with glslify"
+    },
+    {
       "name": "gopd",
       "versions": [
         "1.2.0"
@@ -2592,6 +3052,24 @@
       "description": "A robust, ES3 compatible, \"has own property\" predicate."
     },
     {
+      "name": "helmet",
+      "versions": [
+        "9.0.0"
+      ],
+      "license": "MIT",
+      "homepage": "https://helmet.js.org/",
+      "description": "help secure Express/Connect apps with various HTTP headers"
+    },
+    {
+      "name": "hls.js",
+      "versions": [
+        "1.7.5"
+      ],
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/video-dev/hls.js",
+      "description": "JavaScript HLS client using MediaSourceExtension"
+    },
+    {
       "name": "http-errors",
       "versions": [
         "2.0.1"
@@ -2617,6 +3095,15 @@
       "license": "BSD-3-Clause",
       "homepage": "https://github.com/feross/ieee754#readme",
       "description": "Read/write IEEE754 floating point numbers from/to a Buffer or array-like object"
+    },
+    {
+      "name": "immediate",
+      "versions": [
+        "3.0.6"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/calvinmetcalf/immediate#readme",
+      "description": "A cross browser microtask library"
     },
     {
       "name": "import-fresh",
@@ -2684,6 +3171,15 @@
     {
       "name": "is-promise",
       "versions": [
+        "2.2.2"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/then/is-promise#readme",
+      "description": "Test whether an object looks like a promises-a+ promise"
+    },
+    {
+      "name": "is-promise",
+      "versions": [
         "4.0.0"
       ],
       "license": "MIT",
@@ -2727,6 +3223,15 @@
       "description": "Array methods for ES6 Iterators"
     },
     {
+      "name": "its-fine",
+      "versions": [
+        "2.1.1"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/pmndrs/its-fine",
+      "description": "A collection of escape hatches for React."
+    },
+    {
       "name": "jackspeak",
       "versions": [
         "4.2.3"
@@ -2765,7 +3270,8 @@
     {
       "name": "js-yaml",
       "versions": [
-        "4.3.3"
+        "4.3.3",
+        "5.5.0"
       ],
       "license": "MIT",
       "homepage": "https://github.com/nodeca/js-yaml#readme",
@@ -2827,6 +3333,33 @@
       "description": "Easily read/write JSON files."
     },
     {
+      "name": "jsonwebtoken",
+      "versions": [
+        "9.0.2"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/auth0/node-jsonwebtoken#readme",
+      "description": "JSON Web Token implementation (symmetric and asymmetric)"
+    },
+    {
+      "name": "jwa",
+      "versions": [
+        "1.4.2"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/brianloveswords/node-jwa#readme",
+      "description": "JWA implementation (supports all JWS algorithms)"
+    },
+    {
+      "name": "jws",
+      "versions": [
+        "3.2.3"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/brianloveswords/node-jws#readme",
+      "description": "Implementation of JSON Web Signatures"
+    },
+    {
       "name": "libphonenumber-js",
       "versions": [
         "1.13.18"
@@ -2834,6 +3367,15 @@
       "license": "MIT",
       "homepage": "https://gitlab.com/catamphetamine/libphonenumber-js#readme",
       "description": "A simpler (and smaller) rewrite of Google Android's libphonenumber library in javascript"
+    },
+    {
+      "name": "lie",
+      "versions": [
+        "3.3.0"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/calvinmetcalf/lie#readme",
+      "description": "A basic but performant promise implementation"
     },
     {
       "name": "lightningcss",
@@ -2890,6 +3432,69 @@
       "description": "Lodash modular utilities."
     },
     {
+      "name": "lodash.includes",
+      "versions": [
+        "4.3.0"
+      ],
+      "license": "MIT",
+      "homepage": "https://lodash.com/",
+      "description": "The lodash method `_.includes` exported as a module."
+    },
+    {
+      "name": "lodash.isboolean",
+      "versions": [
+        "3.0.3"
+      ],
+      "license": "MIT",
+      "homepage": "https://lodash.com/",
+      "description": "The lodash method `_.isBoolean` exported as a module."
+    },
+    {
+      "name": "lodash.isinteger",
+      "versions": [
+        "4.0.4"
+      ],
+      "license": "MIT",
+      "homepage": "https://lodash.com/",
+      "description": "The lodash method `_.isInteger` exported as a module."
+    },
+    {
+      "name": "lodash.isnumber",
+      "versions": [
+        "3.0.3"
+      ],
+      "license": "MIT",
+      "homepage": "https://lodash.com/",
+      "description": "The lodash method `_.isNumber` exported as a module."
+    },
+    {
+      "name": "lodash.isplainobject",
+      "versions": [
+        "4.0.6"
+      ],
+      "license": "MIT",
+      "homepage": "https://lodash.com/",
+      "description": "The lodash method `_.isPlainObject` exported as a module."
+    },
+    {
+      "name": "lodash.isstring",
+      "versions": [
+        "4.0.1"
+      ],
+      "license": "MIT",
+      "homepage": "https://lodash.com/",
+      "description": "The lodash method `_.isString` exported as a module."
+    },
+    {
+      "name": "lodash.once",
+      "versions": [
+        "4.1.1"
+      ],
+      "license": "MIT",
+      "homepage": "https://lodash.com/",
+      "description": "The lodash method `_.once` exported as a module."
+    },
+    {
       "name": "log-symbols",
       "versions": [
         "4.1.0"
@@ -2944,9 +3549,26 @@
       "description": "A Lucide icon library package for React applications"
     },
     {
+      "name": "maath",
+      "versions": [
+        "0.10.8"
+      ],
+      "license": "MIT",
+      "homepage": null,
+      "description": null
+    },
+    {
       "name": "magic-string",
       "versions": [
-        "0.30.17",
+        "0.30.17"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/rich-harris/magic-string#readme",
+      "description": "Modify strings, generate sourcemaps"
+    },
+    {
+      "name": "magic-string",
+      "versions": [
         "1.4.5"
       ],
       "license": "MIT",
@@ -2998,6 +3620,24 @@
       "license": "MIT",
       "homepage": "https://github.com/grncdr/merge-stream#readme",
       "description": "Create a stream that emits events from multiple other streams"
+    },
+    {
+      "name": "meshline",
+      "versions": [
+        "3.3.1"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/pmndrs/meshline#readme",
+      "description": null
+    },
+    {
+      "name": "meshoptimizer",
+      "versions": [
+        "1.1.1"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/zeux/meshoptimizer",
+      "description": "Mesh optimization library that makes meshes smaller and faster to render"
     },
     {
       "name": "mime-db",
@@ -3063,6 +3703,33 @@
       "license": "BlueOak-1.0.0",
       "homepage": "https://github.com/isaacs/minipass#readme",
       "description": "minimal implementation of a PassThrough stream"
+    },
+    {
+      "name": "motion",
+      "versions": [
+        "15.0.2"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/motiondivision/motion#readme",
+      "description": "An animation library for JavaScript and React."
+    },
+    {
+      "name": "motion-dom",
+      "versions": [
+        "15.0.2"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/motiondivision/motion#readme",
+      "description": null
+    },
+    {
+      "name": "motion-utils",
+      "versions": [
+        "15.0.0"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/motiondivision/motion#readme",
+      "description": null
     },
     {
       "name": "ms",
@@ -3292,7 +3959,6 @@
     {
       "name": "path-to-regexp",
       "versions": [
-        "8.2.0",
         "8.4.2"
       ],
       "license": "MIT",
@@ -3445,6 +4111,15 @@
       "description": "Tool for transforming styles with JS plugins"
     },
     {
+      "name": "postcss",
+      "versions": [
+        "8.5.35"
+      ],
+      "license": "MIT",
+      "homepage": "https://postcss.org/",
+      "description": "Tool for transforming styles with JS plugins"
+    },
+    {
       "name": "postgres",
       "versions": [
         "3.4.7"
@@ -3491,6 +4166,15 @@
       "description": "Parse Postgres interval columns"
     },
     {
+      "name": "potpack",
+      "versions": [
+        "1.0.2"
+      ],
+      "license": "ISC",
+      "homepage": "https://mapbox.github.io/potpack/",
+      "description": "A tiny library for packing 2D rectangles (for sprite layouts)"
+    },
+    {
       "name": "prisma",
       "versions": [
         "7.10.1"
@@ -3498,6 +4182,15 @@
       "license": "Apache-2.0",
       "homepage": "https://www.prisma.io",
       "description": "Prisma is an open-source database toolkit. It includes a JavaScript/TypeScript ORM for Node.js, migrations and a modern GUI to view and edit the data in your database. You can use Prisma in new projects or add it to an existing one."
+    },
+    {
+      "name": "promise-worker-transferable",
+      "versions": [
+        "1.0.4"
+      ],
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/terikon/promise-worker-transferable#readme",
+      "description": "Communicate with a Web Worker using Promises, allowing transferList"
     },
     {
       "name": "proper-lockfile",
@@ -3588,6 +4281,15 @@
       "license": "MIT",
       "homepage": "https://react.dev/",
       "description": "React package for working with the DOM."
+    },
+    {
+      "name": "react-use-measure",
+      "versions": [
+        "2.1.7"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/pmndrs/react-use-measure",
+      "description": "Utility to measure view bounds"
     },
     {
       "name": "readable-stream",
@@ -3754,6 +4456,16 @@
       "description": "Cooperative scheduler for the browser environment."
     },
     {
+      "name": "scheduler",
+      "versions": [
+        "0.27.0",
+        "0.28.0"
+      ],
+      "license": "MIT",
+      "homepage": "https://react.dev/",
+      "description": "Cooperative scheduler for the browser environment."
+    },
+    {
       "name": "schema-utils",
       "versions": [
         "3.3.0",
@@ -3767,6 +4479,15 @@
       "name": "semver",
       "versions": [
         "6.3.2",
+        "7.8.6"
+      ],
+      "license": "ISC",
+      "homepage": "https://github.com/npm/node-semver#readme",
+      "description": "The semantic version parser used by npm."
+    },
+    {
+      "name": "semver",
+      "versions": [
         "7.8.6"
       ],
       "license": "ISC",
@@ -3920,6 +4641,24 @@
       "description": "🛡️ Faster SQL escape and format for JavaScript (Node.js, Bun, and Deno)."
     },
     {
+      "name": "stats-gl",
+      "versions": [
+        "2.4.2"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/RenaudRohlinger/stats-gl",
+      "description": null
+    },
+    {
+      "name": "stats.js",
+      "versions": [
+        "0.17.0"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/mrdoob/stats.js",
+      "description": "JavaScript Performance Monitor"
+    },
+    {
       "name": "statuses",
       "versions": [
         "2.0.2"
@@ -4011,6 +4750,43 @@
       "description": "Detect whether a terminal supports color"
     },
     {
+      "name": "supports-color",
+      "versions": [
+        "8.1.1"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/chalk/supports-color#readme",
+      "description": "Detect whether a terminal supports color"
+    },
+    {
+      "name": "suspend-react",
+      "versions": [
+        "0.1.3"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/pmndrs/suspend-react#readme",
+      "description": "Integrate React Suspense into your apps"
+    },
+    {
+      "name": "swagger-ui-dist",
+      "versions": [
+        "5.34.1",
+        "5.36.0"
+      ],
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/swagger-api/swagger-ui#readme",
+      "description": null
+    },
+    {
+      "name": "swagger-ui-express",
+      "versions": [
+        "5.0.1"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/scottie1984/swagger-ui-express",
+      "description": "Swagger UI Express"
+    },
+    {
       "name": "symbol-observable",
       "versions": [
         "4.0.0"
@@ -4065,6 +4841,33 @@
       "description": "Minimizer plugin for webpack"
     },
     {
+      "name": "three",
+      "versions": [
+        "0.187.0"
+      ],
+      "license": "MIT",
+      "homepage": "https://threejs.org/",
+      "description": "JavaScript 3D library"
+    },
+    {
+      "name": "three-mesh-bvh",
+      "versions": [
+        "0.8.3"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/gkjohnson/three-mesh-bvh#readme",
+      "description": "A BVH implementation to speed up raycasting against three.js meshes."
+    },
+    {
+      "name": "three-stdlib",
+      "versions": [
+        "2.36.1"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/pmndrs/three-stdlib",
+      "description": "stand-alone library of threejs examples"
+    },
+    {
       "name": "toidentifier",
       "versions": [
         "1.0.1"
@@ -4090,6 +4893,33 @@
       "license": "MIT",
       "homepage": "https://github.com/pkrumins/node-tree-kill",
       "description": "kill trees of processes"
+    },
+    {
+      "name": "troika-three-text",
+      "versions": [
+        "0.52.5"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/protectwise/troika#readme",
+      "description": "SDF-based text rendering for Three.js"
+    },
+    {
+      "name": "troika-three-utils",
+      "versions": [
+        "0.52.5"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/protectwise/troika#readme",
+      "description": "Various utilities related to Three.js"
+    },
+    {
+      "name": "troika-worker-utils",
+      "versions": [
+        "0.52.0"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/protectwise/troika#readme",
+      "description": "Utilities for executing code in Web Workers"
     },
     {
       "name": "tsconfig-paths",
@@ -4129,6 +4959,15 @@
       "description": "TypeScript Execute (tsx): Node.js enhanced with esbuild to run TypeScript & ESM files"
     },
     {
+      "name": "tunnel-rat",
+      "versions": [
+        "0.1.2"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/pmndrs/tunnel-rat#readme",
+      "description": "non gratum anus rodentum"
+    },
+    {
       "name": "type-is",
       "versions": [
         "1.6.18",
@@ -4142,6 +4981,15 @@
       "name": "typescript",
       "versions": [
         "5.8.3",
+        "5.9.3"
+      ],
+      "license": "Apache-2.0",
+      "homepage": "https://www.typescriptlang.org/",
+      "description": "TypeScript is a language for application scale JavaScript development"
+    },
+    {
+      "name": "typescript",
+      "versions": [
         "5.9.3"
       ],
       "license": "Apache-2.0",
@@ -4212,6 +5060,15 @@
       "description": "An RFC 3986/3987 compliant, scheme extendable URI/IRI parsing/validating/resolving library for JavaScript."
     },
     {
+      "name": "use-sync-external-store",
+      "versions": [
+        "1.7.0"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/react/react#readme",
+      "description": "Backwards compatible shim for React's useSyncExternalStore. Works with any React that supports hooks."
+    },
+    {
       "name": "util-deprecate",
       "versions": [
         "1.0.2"
@@ -4219,6 +5076,15 @@
       "license": "MIT",
       "homepage": "https://github.com/TooTallNate/util-deprecate",
       "description": "The Node.js `util.deprecate()` function with browser support"
+    },
+    {
+      "name": "utility-types",
+      "versions": [
+        "3.11.0"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/piotrwitek/utility-types",
+      "description": "Utility Types Collection for TypeScript"
     },
     {
       "name": "valibot",
@@ -4264,6 +5130,24 @@
       "license": "MIT",
       "homepage": "https://github.com/timoxley/wcwidth#readme",
       "description": "Port of C's wcwidth() and wcswidth()"
+    },
+    {
+      "name": "webgl-constants",
+      "versions": [
+        "1.1.1"
+      ],
+      "license": "MIT",
+      "homepage": null,
+      "description": "Complete set of constants as specified in the WebGL, WebGL2 and extension spec."
+    },
+    {
+      "name": "webgl-sdf-generator",
+      "versions": [
+        "1.1.1"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/lojjic/webgl-sdf-generator#readme",
+      "description": "WebGL-accelerated signed distance field generation for 2D paths"
     },
     {
       "name": "webpack",
@@ -4372,6 +5256,16 @@
       "license": "MIT",
       "homepage": "https://zod.dev",
       "description": "TypeScript-first schema declaration and validation library with static type inference"
+    },
+    {
+      "name": "zustand",
+      "versions": [
+        "4.5.7",
+        "5.1.0"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/pmndrs/zustand",
+      "description": "🐻 Bear necessities for state management in React"
     }
   ]
 }
