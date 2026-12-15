@@ -8,7 +8,7 @@
     "build": "nest build",
     "start": "node dist/main.js",
     "typecheck": "tsc -p tsconfig.build.json --noEmit",
-    "test": "tsx --test src/health/health.service.test.ts src/auth/*.test.ts",
+    "test": "tsx --test src/health/health.service.test.ts src/auth/*.test.ts src/resumes/*.test.ts",
     "db:generate": "prisma generate --config prisma.config.ts",
     "db:validate": "prisma validate --config prisma.config.ts",
     "db:push": "prisma db push --config prisma.config.ts",

@@ -94,8 +94,8 @@ Planned visual guidelines only (not implemented Phase 2 features): resume upload
 ## Development roadmap
 
 1. Foundation — completed.
-2. Authentication and dashboard — current approved phase.
-3. Resume upload, parsing and OCR.
+2. Authentication and dashboard — completed.
+3. Resume upload, parsing and OCR — implemented; see [Phase 3 ingestion](docs/phase-3-resume-ingestion.md).
 4. Source provenance and resume versioning.
 5. Local-first AI integration — Ollama, analysis and enhancement agents, ATS tools and job matching, fact verification, structured outputs, streaming, model configuration, bounded execution, queue/retry controls and human approval.
 6. Resume editing, review workflows and ATS-friendly templates.
@@ -115,3 +115,8 @@ The landing hero uses an original procedural laptop, sample resume, keyword indi
 The high tier uses Three.js RoomEnvironment and PMREM reflections, beveled geometry, studio lighting and a soft contact shadow. The medium tier lowers geometry detail, texture resolution and pixel ratio and omits environment reflections. Low-core or data-saving devices, reduced-motion users, and WebGL failures receive the static SVG. Authentication uses CSS decoration without a WebGL canvas. The scene pauses offscreen and in hidden tabs, and releases its resources when unmounted.
 
 For local development measurements, open `/?sceneMetrics=1` and inspect the hidden `[data-scene-metrics]` output in developer tools. It reports a rolling frame sample, estimated FPS, p95 frame time, draw calls and triangles. The development-only `/?sceneFallback=1` flag exercises the static fallback. Measure on representative hardware before making performance claims.
+
+
+## Phase 3 resume ingestion
+
+Open /resumes after signing in to upload, preview and manage private documents. See [setup, API, security and testing](docs/phase-3-resume-ingestion.md). Docker includes local Python and Tesseract. No AI or ATS analysis is enabled in this phase.

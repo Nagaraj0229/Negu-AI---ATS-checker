@@ -26,6 +26,15 @@ services:
     environment:
       NODE_ENV: development
       PORT: 4000
+      RESUME_STORAGE_DIR: /private/resumes
+      RESUME_MAX_MB: ${RESUME_MAX_MB:-10}
+      RESUME_MAX_PAGES: ${RESUME_MAX_PAGES:-20}
+      RESUME_UPLOADS_PER_MINUTE: ${RESUME_UPLOADS_PER_MINUTE:-5}
+      RESUME_USER_COUNT: ${RESUME_USER_COUNT:-50}
+      RESUME_USER_MB: ${RESUME_USER_MB:-250}
+      RESUME_TIMEOUT_SECONDS: ${RESUME_TIMEOUT_SECONDS:-120}
+      RESUME_CONCURRENCY: ${RESUME_CONCURRENCY:-2}
+      RESUME_OCR_LANGUAGE: ${RESUME_OCR_LANGUAGE:-eng}
       WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:3000}
       API_ORIGIN: ${API_ORIGIN:-http://localhost:4000}
       JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?Set JWT_ACCESS_SECRET in .env}
@@ -34,6 +43,8 @@ services:
     command: ["sh", "-c", "pnpm --filter @negu/api db:migrate && pnpm --filter @negu/api dev"]
     ports:
       - "127.0.0.1:${API_PORT:-4000}:4000"
+    volumes:
+      - resume_data:/private/resumes
     depends_on:
       postgres:
         condition: service_healthy
@@ -67,4 +78,5 @@ services:
 
 volumes:
   postgres_data:
+  resume_data:
 

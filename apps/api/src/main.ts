@@ -24,7 +24,7 @@ async function bootstrap(): Promise<void> {
   app.enableCors({
     origin: [process.env.WEB_ORIGIN ?? "http://localhost:3000", process.env.API_ORIGIN ?? "http://localhost:4000"],
     credentials: true,
-    methods: ["GET", "POST", "OPTIONS"],
+    methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "X-CSRF-Token"],
   });
   app.useGlobalPipes(

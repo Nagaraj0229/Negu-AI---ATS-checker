@@ -8,7 +8,7 @@ import { useAuth } from "../lib/auth";
 
 const navigation = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard, coming: false },
-  { href: "/dashboard#resumes", label: "My Resumes", icon: FileText, coming: true },
+  { href: "/resumes", label: "My Resumes", icon: FileText, coming: false },
   { href: "/dashboard#builder", label: "Resume Builder", icon: Sparkles, coming: true },
   { href: "/dashboard#ats", label: "ATS Checker", icon: BarChart3, coming: true },
   { href: "/dashboard#job-match", label: "Job Match", icon: Target, coming: true },
@@ -42,7 +42,7 @@ export function AppSidebar() {
       <p className="side-label">WORKSPACE</p>
       <nav className="side-nav">
         {navigation.map(({ href, label, icon: Icon, coming }) => {
-          const active = label === "Overview" && pathname === "/dashboard";
+          const active = (label === "Overview" && pathname === "/dashboard") || (label === "My Resumes" && pathname.startsWith("/resumes"));
           return <Link aria-current={active ? "page" : undefined} className={`side-link ${active ? "active" : ""}`} href={href} key={label} onClick={() => setOpen(false)}>
             <Icon aria-hidden="true" size={17} strokeWidth={1.8} /><span>{label}</span>{coming && <small>SOON</small>}
           </Link>;
