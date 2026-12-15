@@ -140,22 +140,22 @@ Ensure exported files maintain proper formatting.
 
 ## 4. AI Agent Architecture
 
-Build a modular AI agent architecture.
+### Approved AI architecture (implementation is Phase 5 only)
 
-Required modules:
+- Agent framework and orchestration: Vercel AI SDK, using `ToolLoopAgent` for bounded tool loops and structured workflows for multi-step resume tasks.
+- Default inference: Ollama running locally. Local Ollama inference is the default; no Vercel AI Gateway is required.
+- Provider boundary: define a provider-independent AI service and provider adapter interface. The NestJS backend selects the configured provider/model and owns prompts, authorization, execution limits, validation, queueing and persistence. Next.js calls NestJS APIs and never sends resume content directly to Ollama or a cloud model.
+- Tool and output validation: Zod schemas for every tool input, model result, workflow handoff and persisted AI output. Reject invalid or partial final outputs.
+- Planned agents/tools: Resume Analysis Agent; Resume Enhancement Agent; deterministic ATS analysis tools; Job Description Matching workflow; Candidate Fact Verification workflow. Parsing/OCR remains its own earlier ingestion phase. Resume generation consumes only validated, human-approved changes.
+- Truthfulness: tie each extracted or suggested claim to source resume evidence. Mark unsupported or uncertain claims for user clarification. Never create experience, dates, employers, skills, degrees, certifications, metrics or achievements. Suggestions that alter sensitive facts require user approval before persistence.
+- ATS: preserve the transparent, deterministic category scoring algorithm. AI may identify/explain evidence and keyword candidates but does not set, tune or fabricate scores.
+- Structured and streamed results: return schema-validated objects for final results. Stream progress and suitable partial analysis through authenticated NestJS endpoints; never persist unvalidated partial output.
+- Model selection: configure only locally installed Ollama models by default. Surface the selected model and required capabilities. Review each model's weight license and use restrictions independently of package licenses before enabling it.
+- Limits and resilience: enforce bounded input/output sizes, maximum ToolLoopAgent steps, per-call and total timeouts, cancellation, bounded retries for transient provider errors, and a bounded PostgreSQL-backed work queue with explicit concurrency limits. Do not retry validation, authorization, privacy-consent or approval failures. Redact all resume content and credentials from logs.
+- Privacy and provider policy: cloud provider adapters are optional and disabled by default. Sending any private resume content to an external provider requires explicit, informed user consent for that data and request. Never automatically fall back to a cloud or paid provider. Do not assume a free cloud tier is unlimited.
+- Licensing: before Phase 5, verify the Vercel AI SDK, selected Ollama adapter, every direct/transitive dependency and each model's license. Keep Vercel AI Gateway and paid AI subscriptions optional and unnecessary.
 
-- Resume Parser Agent
-- Resume Analysis Agent
-- Resume Enhancement Agent
-- ATS Evaluation Agent
-- Job Matching Agent
-- Resume Generation Agent
-
-Use a flexible AI provider architecture.
-
-The AI provider must be replaceable without rewriting the entire application.
-
-Support configurable AI models through environment variables.
+Do not add AI dependencies, download models, call model providers or implement agent code before Phase 5 is explicitly approved. During Phase 2, update documentation only when the user requests an architecture change.
 
 ## 5. Technical Requirements
 
@@ -279,25 +279,18 @@ Implement features in small, testable stages.
 
 ## 10. Development Roadmap
 
-Phase 1: Project foundation and architecture.
+1. Phase 1: Foundation and project architecture — completed.
+2. Phase 2: Authentication and dashboard — current approved phase.
+3. Phase 3: Resume upload, PDF/DOCX parsing and OCR.
+4. Phase 4: Candidate fact provenance, validation and resume versioning.
+5. Phase 5: Local-first AI architecture and agents using Vercel AI SDK `ToolLoopAgent`/structured workflows with Ollama by default. Includes resume analysis, resume enhancement, deterministic ATS tools, job-description matching, candidate fact verification, Zod-validated structured outputs, suitable streaming, configurable local models, execution limits/timeouts, bounded retries and queue concurrency, and human approval for sensitive changes.
+6. Phase 6: Resume editing, approval/review experience and ATS-friendly templates.
+7. Phase 7: Reliable DOCX/PDF generation and export fidelity.
+8. Phase 8: Privacy, security and deployment hardening.
+9. Phase 9: End-to-end integration, performance and operational readiness.
+10. Phase 10: Release verification and readiness.
 
-Phase 2: Authentication and dashboard.
-
-Phase 3: Resume upload and parsing.
-
-Phase 4: AI resume enhancement.
-
-Phase 5: ATS scoring engine.
-
-Phase 6: Job description matching.
-
-Phase 7: Resume templates and editing.
-
-Phase 8: PDF and DOCX generation.
-
-Phase 9: Cloud storage and deployment.
-
-Phase 10: Testing, security, and production optimization.
+Do not move work into a later phase without explicit user approval.
 
 ## 11. Final Product Goal
 
@@ -343,36 +336,45 @@ Follow the Negu AI skill for all future development tasks.
 
 ## 12. FREE AND OPEN-SOURCE ONLY POLICY
 
-This is a mandatory project requirement.
-
 Negu AI must prioritize free and open-source technologies.
 
 Rules:
 
-1. Never integrate paid APIs by default.
-2. Use Ollama for local AI inference.
-3. Prefer open-weight AI models with licenses suitable for the intended use.
-4. Never require OpenAI, Anthropic, Gemini or other paid API keys.
-5. Prefer self-hosted databases and storage.
-6. Use free and open-source libraries for PDF and DOCX processing.
-7. Prefer Docker-based local deployment.
-8. Avoid paid UI templates and premium components.
-9. Never introduce a paid dependency without approval.
-10. Clearly identify any optional service that may incur charges.
+1. Ollama local inference is the default AI runtime.
+2. The Vercel AI SDK is the approved agent framework; do not require Vercel AI Gateway.
+3. Never require paid AI API keys, subscriptions or authentication services.
+4. Cloud AI providers, if later approved, must be optional, disabled by default and used only after explicit user consent for the specific private resume data being sent.
+5. Never automatically fall back to a cloud or paid provider. If local inference is unavailable, return a clear local-provider error and let the user decide what to do.
+6. Prefer open-weight models whose license permits the intended use. Verify each model's license separately from the application package licenses.
+7. Verify SDK, provider adapter, direct and transitive dependency licenses before installing them. Do this during Phase 5 planning; do not install AI dependencies in earlier phases.
+8. Prefer self-hosted databases and storage, free/open-source document-processing libraries and Docker-based local deployment.
+9. Identify free-tier limits, hardware needs, and any optional cost. Do not represent a limited free tier as unlimited or permanently free.
+10. Keep the application usable locally without purchasing an AI API subscription.
 
-AI fallback:
+Cost and privacy transparency:
 
-- Primary: Ollama local models.
-- Alternative: Other compatible local inference engines.
-- Cloud AI integrations must remain optional.
+- Ollama local inference is the default; model downloads require local disk and adequate CPU/GPU memory.
+- No resume content may leave the local environment unless the user explicitly consents to the named external provider and data transfer for that request.
+- Do not log private resume content, access tokens, refresh tokens, credentials or provider secrets.
+- Optional cloud integrations must be opt-in and must never be activated by automatic failover.
 
-Cost transparency:
+## 13. Phase 2 Visual System and Motion Rules
 
-- Identify free-tier limitations.
-- Identify hardware requirements.
-- Identify hosting and storage costs.
-- Never describe a limited free trial as permanently free.
+- Use the shared violet/cobalt design tokens, typography, spacing, radii, shadows and motion settings in the web app. Support light and dark themes with accessible contrast and visible focus.
+- Build page UI from small, reusable TypeScript components. shadcn/ui is a source-code pattern; do not add a paid template or assume a runtime package is required. Use the existing Radix and class-variance-authority primitives where appropriate.
+- Keep Three.js scenes decorative, optional and client-only. Lazy-load them; do not place a canvas on every page. Keep auth controls usable without WebGL and provide CSS/reduced-motion fallbacks. Prefer procedural or locally bundled licensed assets and do not add external analytics or asset requests.
+- Centralize animation configuration. Respect `prefers-reduced-motion`; essential information and actions must never depend on animation or hover. Future resume editing must remain calm and low motion.
+- Support 320px mobile through large desktop widths, mouse, touch and keyboard. Verify Chromium, Firefox and Safari families and distinguish browser emulation from physical-device validation.
+- Adapt canvas pixel ratio, geometry and particles to device capability; pause scenes when offscreen or the page is hidden; clean up listeners, observers and rendering resources. Measure performance before stating frame-rate claims.
+- Follow WCAG 2.2 AA goals for keyboard access, labels, status announcements and contrast. Decorative scenes must not interfere with screen readers or keyboard navigation.
+- Keep future visual work for upload, editor, ATS, matching, AI, templates, exports and settings as design guidance only until their phases are approved. Never represent planned features as available.
 
-Before installing any dependency, verify its license and whether it requires payment.
+Current Phase 2 web dependencies include Three.js 0.187.0, React Three Fiber 9.8.2, Drei 10.7.9, Motion 15.0.2 and `@types/three` 0.187.0. The package licenses are MIT; the generated dependency license inventory remains authoritative for the resolved transitive graph. These packages add visual capability only and must not be used to implement later-phase resume or AI workflows.
 
-The application must be usable locally without purchasing an AI API subscription.
+### Interface typography
+
+Use the shared rem-based tokens in `apps/web/src/app/globals.css` and locally bundled Inter. Respect the browser font preference with a 100% root size. Keep desktop body text at 14px, navigation and controls at 13px, card headings at 16px, sections at 20px, dashboard headings at 22px and hero headings at 32–42px. On mobile use 14px navigation and controls, 16px inputs, and the responsive heading tokens. Preserve visible focus, comfortable touch targets and flexible layouts. Resume export typography stays independent.
+
+### Product preview rendering
+
+Keep cinematic product previews original, locally rendered and clearly labeled as concepts until the corresponding features are approved. Prefer beveled product geometry, restrained studio lighting, physically based materials and subtle damped motion. Use adaptive quality, local static fallbacks and reduced-motion support. Reserve WebGL for the landing hero and keep authentication and workspace controls lightweight. Review licenses before adding any third-party model or texture.

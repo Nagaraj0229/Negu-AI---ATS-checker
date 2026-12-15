@@ -1,34 +1,56 @@
 import { execSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const rawReport = execSync("pnpm licenses list --long --json", {
-  encoding: "utf8",
+const workspaceFolders = ["apps", "packages"];
+const manifestPaths = ["package.json"];
+for (const folder of workspaceFolders) {
+  for (const child of readdirSync(folder, { withFileTypes: true })) {
+    if (child.isDirectory()) manifestPaths.push(join(folder, child.name, "package.json"));
+  }
+}
+
+const scopes = manifestPaths.map((path) => {
+  const manifest = JSON.parse(readFileSync(path, "utf8"));
+  return { path, name: manifest.name };
 });
-
-const grouped = JSON.parse(rawReport);
-const packages = Object.entries(grouped)
-  .flatMap(([licenseGroup, entries]) =>
-    entries.map((entry) => ({
-      name: entry.name,
-      versions: [...entry.versions].sort(),
-      license: entry.license ?? licenseGroup,
-      homepage: entry.homepage ?? null,
-      description: entry.description ?? null,
-    })),
-  )
-  .sort((left, right) =>
-    left.name.localeCompare(right.name) ||
-    left.versions.join(",").localeCompare(right.versions.join(",")),
+const uniquePackages = new Map();
+for (const scope of scopes) {
+  const rawReport = execSync(
+    `pnpm --filter "${scope.name}" licenses list --long --json`,
+    { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 },
   );
+  const grouped = JSON.parse(rawReport);
+  for (const [licenseGroup, entries] of Object.entries(grouped)) {
+    for (const entry of entries) {
+      const versions = [...entry.versions].sort();
+      const license = entry.license ?? licenseGroup;
+      const key = `${entry.name}\0${versions.join(",")}\0${license}`;
+      if (!uniquePackages.has(key)) {
+        uniquePackages.set(key, {
+          name: entry.name,
+          versions,
+          license,
+          homepage: entry.homepage ?? null,
+          description: entry.description ?? null,
+        });
+      }
+    }
+  }
+}
 
+const packages = [...uniquePackages.values()].sort((left, right) =>
+  left.name.localeCompare(right.name) ||
+  left.versions.join(",").localeCompare(right.versions.join(",")),
+);
 const licenseCounts = Object.fromEntries(
-  Object.entries(grouped)
-    .map(([license, entries]) => [license, entries.length])
+  [...packages.reduce((counts, entry) => counts.set(entry.license, (counts.get(entry.license) ?? 0) + 1), new Map())]
     .sort(([left], [right]) => left.localeCompare(right)),
 );
 
 const report = {
-  generatedBy: "pnpm licenses list --long --json",
+  generatedBy: "pnpm --filter <workspace> licenses list --long --json",
+  scopes: scopes.map((scope) => scope.name),
   packageEntryCount: packages.length,
   licenseCounts,
   packages,
@@ -41,6 +63,6 @@ writeFileSync(
   "utf8",
 );
 console.log(
-  `Wrote docs/dependency-licenses.json (${packages.length} package entries across ${Object.keys(licenseCounts).length} license groups).`,
+  `Wrote docs/dependency-licenses.json (${packages.length} unique package entries across ${Object.keys(licenseCounts).length} license groups).`,
 );
 
