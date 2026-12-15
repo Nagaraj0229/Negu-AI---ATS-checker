@@ -1,0 +1,113 @@
+[1mdiff --git a/apps/api/package.json b/apps/api/package.json[m
+[1mnew file mode 100644[m
+[1mindex 0000000..1da319a[m
+[1m--- /dev/null[m
+[1m+++ b/apps/api/package.json[m
+[36m@@ -0,0 +1,41 @@[m
+[32m+[m[32m{[m
+[32m+[m[32m  "name": "@negu/api",[m
+[32m+[m[32m  "version": "0.1.0",[m
+[32m+[m[32m  "private": true,[m
+[32m+[m[32m  "type": "module",[m
+[32m+[m[32m  "scripts": {[m
+[32m+[m[32m    "dev": "nest start --watch --no-shell",[m
+[32m+[m[32m    "build": "nest build",[m
+[32m+[m[32m    "start": "node dist/main.js",[m
+[32m+[m[32m    "typecheck": "tsc -p tsconfig.build.json --noEmit",[m
+[32m+[m[32m    "test": "tsx --test src/health/health.service.test.ts",[m
+[32m+[m[32m    "db:generate": "prisma generate --config prisma.config.ts",[m
+[32m+[m[32m    "db:validate": "prisma validate --config prisma.config.ts",[m
+[32m+[m[32m    "db:push": "prisma db push --config prisma.config.ts",[m
+[32m+[m[32m    "db:migrate": "prisma migrate deploy --config prisma.config.ts"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  "dependencies": {[m
+[32m+[m[32m    "@negu/contracts": "workspace:*",[m
+[32m+[m[32m    "@nestjs/common": "11.2.12",[m
+[32m+[m[32m    "@nestjs/core": "11.2.12",[m
+[32m+[m[32m    "@nestjs/platform-express": "11.2.12",[m
+[32m+[m[32m    "@prisma/adapter-pg": "7.10.1",[m
+[32m+[m[32m    "@prisma/client": "7.10.1",[m
+[32m+[m[32m    "class-transformer": "0.5.1",[m
+[32m+[m[32m    "class-validator": "0.14.2",[m
+[32m+[m[32m    "dotenv": "16.6.1",[m
+[32m+[m[32m    "pg": "8.16.3",[m
+[32m+[m[32m    "reflect-metadata": "0.2.2",[m
+[32m+[m[32m    "rxjs": "7.8.2"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  "devDependencies": {[m
+[32m+[m[32m    "@nestjs/cli": "11.0.10",[m
+[32m+[m[32m    "@nestjs/schematics": "11.0.7",[m
+[32m+[m[32m    "@nestjs/testing": "11.2.12",[m
+[32m+[m[32m    "@types/node": "22.19.1",[m
+[32m+[m[32m    "@types/pg": "8.15.5",[m
+[32m+[m[32m    "prisma": "7.10.1",[m
+[32m+[m[32m    "tsx": "4.20.5",[m
+[32m+[m[32m    "typescript": "5.9.3"[m
+[32m+[m[32m  }[m
+[32m+[m[32m}[m
+\ No newline at end of file[m
+[1mdiff --git a/apps/api/tsconfig.json b/apps/api/tsconfig.json[m
+[1mnew file mode 100644[m
+[1mindex 0000000..7d8d92b[m
+[1m--- /dev/null[m
+[1m+++ b/apps/api/tsconfig.json[m
+[36m@@ -0,0 +1,23 @@[m
+[32m+[m[32m{[m
+[32m+[m[32m  "extends": "../../tsconfig.base.json",[m
+[32m+[m[32m  "compilerOptions": {[m
+[32m+[m[32m    "module": "NodeNext",[m
+[32m+[m[32m    "moduleResolution": "NodeNext",[m
+[32m+[m[32m    "declaration": false,[m
+[32m+[m[32m    "declarationMap": false,[m
+[32m+[m[32m    "removeComments": true,[m
+[32m+[m[32m    "emitDecoratorMetadata": true,[m
+[32m+[m[32m    "experimentalDecorators": true,[m
+[32m+[m[32m    "allowSyntheticDefaultImports": true,[m
+[32m+[m[32m    "sourceMap": true,[m
+[32m+[m[32m    "outDir": "./dist",[m
+[32m+[m[32m    "baseUrl": ".",[m
+[32m+[m[32m    "incremental": true,[m
+[32m+[m[32m    "skipLibCheck": true,[m
+[32m+[m[32m    "strictNullChecks": true,[m
+[32m+[m[32m    "noImplicitAny": false,[m
+[32m+[m[32m    "strictBindCallApply": false,[m
+[32m+[m[32m    "forceConsistentCasingInFileNames": true,[m
+[32m+[m[32m    "noFallthroughCasesInSwitch": true[m
+[32m+[m[32m  }[m
+[32m+[m[32m}[m
+\ No newline at end of file[m
+[1mdiff --git a/package.json b/package.json[m
+[1mnew file mode 100644[m
+[1mindex 0000000..b71d4ec[m
+[1m--- /dev/null[m
+[1m+++ b/package.json[m
+[36m@@ -0,0 +1,28 @@[m
+[32m+[m[32m{[m
+[32m+[m[32m  "name": "negu-ai",[m
+[32m+[m[32m  "private": true,[m
+[32m+[m[32m  "version": "0.1.0",[m
+[32m+[m[32m  "packageManager": "pnpm@11.25.0",[m
+[32m+[m[32m  "engines": {[m
+[32m+[m[32m    "node": ">=22.12.0"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  "scripts": {[m
+[32m+[m[32m    "dev": "pnpm --filter @negu/contracts build && pnpm --parallel --filter @negu/web --filter @negu/api dev",[m
+[32m+[m[32m    "dev:web": "pnpm --filter @negu/contracts build && pnpm --filter @negu/web dev",[m
+[32m+[m[32m    "dev:api": "pnpm --filter @negu/contracts build && pnpm --filter @negu/api dev",[m
+[32m+[m[32m    "build": "pnpm --filter @negu/contracts build && pnpm --filter @negu/api db:generate && pnpm -r build",[m
+[32m+[m[32m    "typecheck": "pnpm --filter @negu/contracts build && pnpm --filter @negu/api db:generate && pnpm -r typecheck",[m
+[32m+[m[32m    "test": "pnpm --filter @negu/contracts build && pnpm -r test",[m
+[32m+[m[32m    "db:generate": "pnpm --filter @negu/api db:generate",[m
+[32m+[m[32m    "db:validate": "pnpm --filter @negu/api db:validate",[m
+[32m+[m[32m    "db:push": "pnpm --filter @negu/api db:push",[m
+[32m+[m[32m    "licenses": "pnpm licenses list --long",[m
+[32m+[m[32m    "licenses:json": "pnpm licenses list --long --json",[m
+[32m+[m[32m    "licenses:report": "node scripts/create-license-report.mjs",[m
+[32m+[m[32m    "db:migrate": "pnpm --filter @negu/api db:migrate"[m
+[32m+[m[32m  },[m
+[32m+[m[32m  "devDependencies": {[m
+[32m+[m[32m    "tsx": "4.20.5",[m
+[32m+[m[32m    "typescript": "5.9.3"[m
+[32m+[m[32m  }[m
+[32m+[m[32m}[m
+\ No newline at end of file[m

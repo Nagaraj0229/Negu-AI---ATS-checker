@@ -1,0 +1,28 @@
+# Dependencies and generated output
+node_modules/
+**/node_modules/
+.pnpm-store/
+**/dist/
+**/.next/
+**/src/generated/prisma/
+*.tsbuildinfo
+coverage/
+.turbo/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Local data and database volumes
+.data/
+data/
+postgres-data/
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+

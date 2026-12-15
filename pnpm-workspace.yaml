@@ -1,0 +1,13 @@
+packages:
+  - apps/*
+  - packages/*
+storeDir: .pnpm-store
+engineStrict: true
+saveExact: true
+
+allowBuilds:
+  '@nestjs/core': true
+  '@prisma/engines': true
+  esbuild: true
+  prisma: true
+  sharp: false
