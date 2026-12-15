@@ -120,3 +120,7 @@ For local development measurements, open `/?sceneMetrics=1` and inspect the hidd
 ## Phase 3 resume ingestion
 
 Open /resumes after signing in to upload, preview and manage private documents. See [setup, API, security and testing](docs/phase-3-resume-ingestion.md). Docker includes local Python and Tesseract. No AI or ATS analysis is enabled in this phase.
+
+## Phase 4 candidate profiles and version history
+
+Use /candidate-profile to review structured facts and their evidence. Completed resumes link to version history for immutable snapshots, comparisons and restoration. See [Phase 4 architecture, API and verification](docs/phase-4-candidate-provenance.md). No AI enhancement or ATS scoring is enabled.

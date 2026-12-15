@@ -382,3 +382,17 @@ Keep cinematic product previews original, locally rendered and clearly labeled a
 ## Phase 3 ingestion rules
 
 Use authenticated, owner-scoped resume APIs, private storage and bounded local Python workers. Preserve extracted content and warn about OCR and layout limitations. Never log resume text. Use the shared UI typography and reduced-motion rules. Review PDFium binary notices and Python dependency licenses before upgrades. See docs/phase-3-resume-ingestion.md. Phase 4 and later remain gated by approval.
+
+## Phase 4 provenance and versioning
+
+Keep one user-owned candidate profile with optional structured facts. Import only conservative source spans and preserve exact offsets, page and extraction references. OCR confidence belongs to the page and never establishes truth. Require user review and retain correction and confirmation evidence. Never infer missing qualifications or employment details.
+
+Keep resume snapshots immutable and sequential. Serialize creation in a transaction, restore by appending a new version, and preserve original files. Compare text and structured facts deterministically. Enforce ownership, CSRF, private no-store responses and safe rendering. Follow the deletion policy in docs/phase-4-candidate-provenance.md.
+
+Phase 5 may consume the shared fact, evidence and version contracts through the approved Vercel AI SDK and local Ollama architecture. Require validated evidence and human approval for changes. No AI dependencies or orchestration are authorized until Phase 5 approval. Preserve existing typography tokens, themes, accessibility and reduced-motion behavior on new screens.
+CandidateProfile belongs to one user. CandidateFact stores category, optional category details and verification status. FactSource records the extraction, resume, offsets, page and available OCR page confidence or a user action. ResumeVersion stores immutable numbered snapshots and change descriptions. The resume points to its active version.
+
+Use /candidate-profile for facts and /resumes/:id/versions for history. Mutating APIs require CSRF protection and ownership checks. Run pnpm build, pnpm typecheck, pnpm test, pnpm db:validate and the synthetic Phase 4 integration checks documented in docs/phase-4-candidate-provenance.md. Reuse existing licensed dependencies and review the resolved inventory before upgrades. Keep candidate data private and follow the documented deletion policy.
+## Mandatory pre-commit completeness verification
+
+Before committing a phase, inspect git status --untracked-files=all and the staged file list. Stage all required source, route, contract, test and documentation files explicitly. Run pnpm verify:phase4 after staging, followed by workspace builds, type checks and tests. Verify the staged diff and exclude secrets, private resumes and generated artifacts. A local build can use stale dist declarations, so verify the tracked source list and runtime package exports. Confirm the commit contains the reviewed files before pushing or opening a pull request.

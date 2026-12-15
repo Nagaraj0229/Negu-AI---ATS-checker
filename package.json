@@ -19,7 +19,8 @@
     "licenses": "pnpm licenses list --long",
     "licenses:json": "pnpm licenses list --long --json",
     "licenses:report": "node scripts/create-license-report.mjs",
-    "db:migrate": "pnpm --filter @negu/api db:migrate"
+    "db:migrate": "pnpm --filter @negu/api db:migrate",
+    "verify:phase4": "pnpm --filter @negu/contracts build && node scripts/verify-phase4-completeness.mjs"
   },
   "devDependencies": {
     "tsx": "4.20.5",
