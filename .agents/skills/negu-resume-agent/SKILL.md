@@ -280,8 +280,8 @@ Implement features in small, testable stages.
 ## 10. Development Roadmap
 
 1. Phase 1: Foundation and project architecture — completed.
-2. Phase 2: Authentication and dashboard — current approved phase.
-3. Phase 3: Resume upload, PDF/DOCX parsing and OCR.
+2. Phase 2: Authentication and dashboard — completed.
+3. Phase 3: Resume upload, private storage, PostgreSQL processing queue, PDF/DOCX parsing and local OCR — approved.
 4. Phase 4: Candidate fact provenance, validation and resume versioning.
 5. Phase 5: Local-first AI architecture and agents using Vercel AI SDK `ToolLoopAgent`/structured workflows with Ollama by default. Includes resume analysis, resume enhancement, deterministic ATS tools, job-description matching, candidate fact verification, Zod-validated structured outputs, suitable streaming, configurable local models, execution limits/timeouts, bounded retries and queue concurrency, and human approval for sensitive changes.
 6. Phase 6: Resume editing, approval/review experience and ATS-friendly templates.
@@ -378,3 +378,7 @@ Use the shared rem-based tokens in `apps/web/src/app/globals.css` and locally bu
 ### Product preview rendering
 
 Keep cinematic product previews original, locally rendered and clearly labeled as concepts until the corresponding features are approved. Prefer beveled product geometry, restrained studio lighting, physically based materials and subtle damped motion. Use adaptive quality, local static fallbacks and reduced-motion support. Reserve WebGL for the landing hero and keep authentication and workspace controls lightweight. Review licenses before adding any third-party model or texture.
+
+## Phase 3 ingestion rules
+
+Use authenticated, owner-scoped resume APIs, private storage and bounded local Python workers. Preserve extracted content and warn about OCR and layout limitations. Never log resume text. Use the shared UI typography and reduced-motion rules. Review PDFium binary notices and Python dependency licenses before upgrades. See docs/phase-3-resume-ingestion.md. Phase 4 and later remain gated by approval.

@@ -9,6 +9,6 @@ import { CsrfGuard } from "./csrf.guard.js";
   imports: [JwtModule.register({ secret: process.env.JWT_ACCESS_SECRET, signOptions: { expiresIn: "15m" } })],
   controllers: [AuthController],
   providers: [AuthService, AuthGuard, CsrfGuard],
-  exports: [AuthService, AuthGuard],
+  exports: [AuthService, AuthGuard, JwtModule],
 })
 export class AuthModule {}

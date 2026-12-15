@@ -64,3 +64,20 @@ The checked-in lockfile pins resolved package versions and integrity hashes. `@s
 
 PyMuPDF's AGPL licensing may require a separate compatibility decision before Phase 3; this documentation does not treat it as approved for installation. Verify all later-phase licenses and model licenses before adding or downloading them.
 
+
+## Phase 3 local document processing
+
+Pinned Python dependencies are in apps/api/processing/requirements.txt.
+
+| Dependency | Version | License |
+| --- | --- | --- |
+| pypdf | 7.4.0 | BSD-3-Clause |
+| python-docx | 1.2.0 | MIT |
+| pypdfium2 | 5.15.2 | BSD-3-Clause / Apache-2.0; PDFium and bundled notices apply |
+| Pillow | 13.0.0 | MIT-CMU (HPND); bundled image codec notices apply |
+| lxml | 6.2.1 | BSD-3-Clause; bundled libxml2/libxslt notices apply |
+| typing_extensions | 4.16.0 | PSF-2.0 |
+| Tesseract and English data | Debian bookworm packages | Apache-2.0 |
+| Multer | 2.5.0, existing Nest adapter dependency | MIT |
+
+The installed pypdfium2 Windows wheel includes 37 license files, including PDFium and its bundled third-party components. Retain wheel and operating-system copyright notices in redistributed images. Linux and Windows binary bundles differ. Review installed wheel notices and Debian /usr/share/doc package copyright files for the exact target platform. No PyMuPDF or AGPL library is added. The Python dependencies are local and require no paid services.

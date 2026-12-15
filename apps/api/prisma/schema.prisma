@@ -22,6 +22,7 @@ model User {
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
   sessions     Session[]
+  resumes      Resume[]
 
   @@index([createdAt])
 }
@@ -42,4 +43,61 @@ model Session {
   @@index([tokenFamilyId, revokedAt])
   @@index([expiresAt])
   @@index([replacedById])
+}
+enum ResumeStatus {
+  UPLOADED
+  QUEUED
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+model Resume {
+  id String @id @default(cuid())
+  userId String
+  name String @db.VarChar(160)
+  checksum String @db.Char(64)
+  status ResumeStatus @default(UPLOADED)
+  errorCode String? @db.VarChar(60)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  file ResumeFile?
+  extraction ResumeExtraction?
+  job ProcessingJob?
+  @@unique([userId, checksum])
+  @@index([userId, createdAt])
+}
+
+model ResumeFile {
+  id String @id @default(cuid())
+  resumeId String @unique
+  storageKey String @unique
+  originalName String @db.VarChar(255)
+  type String @db.VarChar(8)
+  size Int
+  pageCount Int?
+  resume Resume @relation(fields: [resumeId], references: [id], onDelete: Cascade)
+}
+
+model ResumeExtraction {
+  id String @id @default(cuid())
+  resumeId String @unique
+  text String
+  method String @db.VarChar(12)
+  pages Json
+  warnings Json
+  createdAt DateTime @default(now())
+  resume Resume @relation(fields: [resumeId], references: [id], onDelete: Cascade)
+}
+
+model ProcessingJob {
+  id String @id @default(cuid())
+  resumeId String @unique
+  availableAt DateTime @default(now())
+  leaseUntil DateTime?
+  leaseToken String?
+  attempts Int @default(0)
+  resume Resume @relation(fields: [resumeId], references: [id], onDelete: Cascade)
+  @@index([availableAt, leaseUntil])
 }

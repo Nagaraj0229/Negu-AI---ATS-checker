@@ -26,3 +26,9 @@ postgres-data/
 .DS_Store
 Thumbs.db
 
+
+# Private resume processing
+.venv/
+**/__pycache__/
+*.pyc
+
